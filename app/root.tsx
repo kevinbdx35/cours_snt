@@ -8,24 +8,28 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import "./styles/fonts.css";
 import "./app.css";
+import "./styles/carbon.scss";
+import "./styles/design-system.scss";
+import "./styles/responsive.scss";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import { GlobalLayout } from "./layouts/GlobalLayout";
+import { GamificationProvider } from "./contexts/GamificationContext";
+import { FlashcardProvider } from "./contexts/FlashcardContext";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
-    rel: "preconnect",
+    rel: "preconnect", 
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,19 +46,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <ThemeProvider>
+      <GamificationProvider>
+        <FlashcardProvider>
+          <GlobalLayout>
+            <Outlet />
+          </GlobalLayout>
+        </FlashcardProvider>
+      </GamificationProvider>
+    </ThemeProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let message = "Oups !";
+  let details = "Une erreur inattendue s'est produite.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    message = error.status === 404 ? "404" : "Erreur";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "La page demandée n'a pas pu être trouvée."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;

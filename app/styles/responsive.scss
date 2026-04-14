@@ -1,0 +1,512 @@
+// Responsive styles for SNT platform - Enhanced with new design system
+
+// Breakpoints
+$breakpoint-xs: 320px;
+$breakpoint-sm: 672px;  // Carbon sm
+$breakpoint-md: 1056px; // Carbon md
+$breakpoint-lg: 1312px; // Carbon lg
+$breakpoint-xl: 1584px; // Carbon xl
+
+// Mobile-first navigation improvements
+.snt-navigation {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    .cds--header__menu-bar {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .cds--header__menu-item {
+      white-space: nowrap;
+      min-width: fit-content;
+    }
+  }
+}
+
+// Responsive hero section - Enhanced modern design
+.snt-hero-modern {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    padding: var(--snt-space-2xl) 0 !important;
+    margin-bottom: var(--snt-space-2xl) !important;
+    
+    h1 {
+      font-size: 2rem !important;
+      line-height: 1.2 !important;
+      margin-bottom: var(--snt-space-lg) !important;
+    }
+    
+    p {
+      font-size: var(--snt-font-size-lg) !important;
+      margin-bottom: var(--snt-space-xl) !important;
+    }
+    
+    // Stack stats vertically on mobile
+    .hero-stats {
+      flex-direction: column !important;
+      gap: var(--snt-space-lg) !important;
+      margin-bottom: var(--snt-space-xl) !important;
+    }
+    
+    // Adjust button size
+    button {
+      padding: var(--snt-space-md) var(--snt-space-xl) !important;
+      font-size: var(--snt-font-size-base) !important;
+    }
+    
+    // Hide decorative elements on small screens
+    .hero-decoration {
+      display: none !important;
+    }
+  }
+  
+  @media (max-width: #{$breakpoint-xs + 159px}) {
+    // Extra small screens
+    padding: var(--snt-space-xl) var(--snt-space-md) !important;
+    
+    h1 {
+      font-size: 1.75rem !important;
+    }
+    
+    .hero-badge {
+      font-size: var(--snt-font-size-xs) !important;
+      padding: var(--snt-space-xs) var(--snt-space-md) !important;
+    }
+  }
+}
+
+// Legacy hero support
+.snt-hero {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    padding: 2rem 0 !important;
+    margin-bottom: 2rem !important;
+    
+    .cds--type-display-01 {
+      font-size: 2rem !important;
+      line-height: 1.2 !important;
+    }
+    
+    .cds--type-body-long-02 {
+      font-size: 1rem !important;
+      margin-bottom: 1.5rem !important;
+    }
+  }
+}
+
+// Theme cards responsive improvements - Enhanced for modern design
+.snt-theme-card-modern {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    padding: var(--snt-space-lg) !important;
+    margin-bottom: var(--snt-space-xl) !important;
+    
+    // Smaller number icon on mobile
+    .theme-number-icon {
+      width: 48px !important;
+      height: 48px !important;
+      font-size: var(--snt-font-size-xl) !important;
+    }
+    
+    // Adjust progress bar
+    .theme-progress {
+      height: 3px !important;
+    }
+    
+    // Smaller duration tag
+    .theme-duration-tag {
+      padding: var(--snt-space-xs) var(--snt-space-sm) !important;
+      font-size: var(--snt-font-size-xs) !important;
+    }
+    
+    // Adjust decorative elements
+    .theme-bg-decoration-large {
+      width: 80px !important;
+      height: 80px !important;
+      top: -20px !important;
+      right: -20px !important;
+    }
+    
+    .theme-bg-decoration-small {
+      width: 60px !important;
+      height: 60px !important;
+      bottom: -15px !important;
+      left: -15px !important;
+    }
+    
+    // Better touch targets
+    button {
+      min-height: 48px !important;
+      padding: var(--snt-space-lg) !important;
+    }
+    
+    // Reduce hover effects on touch devices
+    &:hover {
+      transform: none !important;
+    }
+  }
+  
+  @media (max-width: #{$breakpoint-xs + 159px}) {
+    // Extra small screens - stack content more compactly
+    .theme-header {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: var(--snt-space-md) !important;
+    }
+    
+    .theme-progress {
+      width: 100% !important;
+      margin-top: var(--snt-space-sm) !important;
+    }
+  }
+}
+
+// Legacy theme card support
+.snt-theme-card {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    margin-bottom: 1rem !important;
+    
+    .cds--tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+    }
+    
+    .cds--type-heading-03 {
+      font-size: 1.25rem !important;
+      line-height: 1.3 !important;
+    }
+    
+    .cds--btn {
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+// Module page responsive navigation
+.snt-module-navigation {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    flex-direction: column;
+    gap: 1rem;
+    
+    .cds--btn {
+      width: 100%;
+      justify-content: center;
+      
+      &:first-child {
+        order: 2;
+      }
+      
+      &:last-child {
+        order: 3;
+      }
+    }
+    
+    .navigation-counter {
+      order: 1;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+  @media (max-width: #{$breakpoint-xs + 159px}) {
+    .cds--btn span:not(.mobile-text) {
+      display: none;
+    }
+    
+    .mobile-text {
+      display: inline !important;
+    }
+  }
+}
+
+// Progress indicator responsive
+.cds--progress {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+    
+    .cds--progress-step {
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+    
+    .cds--progress-label {
+      font-size: 0.75rem;
+      max-width: 100px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+// Content sections responsive
+.snt-section {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    margin-bottom: 2rem;
+    
+    .cds--type-heading-04 {
+      font-size: 1.5rem !important;
+      margin-bottom: 1rem !important;
+    }
+    
+    .cds--type-heading-03 {
+      font-size: 1.25rem !important;
+    }
+    
+    .cds--type-body-long-02 {
+      font-size: 1rem !important;
+      line-height: 1.5 !important;
+    }
+    
+    // Images responsive
+    img {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 250px !important;
+      object-fit: cover !important;
+    }
+  }
+}
+
+// Markdown content responsive
+.markdown-content {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    h1 { font-size: 1.75rem !important; }
+    h2 { font-size: 1.5rem !important; }
+    h3 { font-size: 1.25rem !important; }
+    h4 { font-size: 1.125rem !important; }
+    
+    p {
+      margin-bottom: 1rem;
+      font-size: 1rem !important;
+    }
+    
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    li {
+      margin-bottom: 0.5rem !important;
+    }
+    
+    // Code blocks responsive
+    pre {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.75rem !important;
+      font-size: 0.75rem !important;
+      margin: 1rem 0 !important;
+    }
+    
+    code {
+      font-size: 0.75rem !important;
+    }
+    
+    // Tables responsive
+    table {
+      width: 100% !important;
+      overflow-x: auto;
+      display: block;
+      white-space: nowrap;
+    }
+    
+    th, td {
+      padding: 0.5rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
+}
+
+// Quiz modal responsive
+.cds--modal-container {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    .cds--modal-content {
+      padding: 1rem !important;
+    }
+    
+    .cds--type-heading-03 {
+      font-size: 1.25rem !important;
+      margin-bottom: 1rem !important;
+    }
+    
+    .cds--radio-button-group {
+      .cds--radio-button__label {
+        font-size: 0.875rem;
+        padding-left: 1.5rem;
+      }
+    }
+    
+    .cds--btn {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  }
+}
+
+// Sources section responsive
+.snt-sources {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    padding: 1.5rem !important;
+    margin-top: 3rem !important;
+    
+    .cds--type-heading-03 {
+      font-size: 1.25rem !important;
+    }
+    
+    ul {
+      padding-left: 0;
+    }
+    
+    li {
+      font-size: 0.875rem !important;
+      line-height: 1.4 !important;
+      margin-bottom: 0.75rem !important;
+      word-break: break-word;
+    }
+  }
+}
+
+// Accessibility improvements for mobile - Enhanced
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  // Ensure touch targets are at least 44px
+  .cds--btn, 
+  .cds--link,
+  .cds--radio-button__label,
+  .cds--progress-step,
+  .snt-btn-primary,
+  .snt-btn-secondary,
+  .snt-card-interactive {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  // Improve focus indicators on mobile
+  .cds--btn:focus,
+  .cds--link:focus,
+  .snt-btn-primary:focus,
+  .snt-btn-secondary:focus {
+    outline: 3px solid var(--snt-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(var(--snt-primary-rgb), 0.3);
+  }
+}
+
+// Print styles
+@media print {
+  .snt-hero,
+  .cds--header,
+  .cds--progress,
+  .snt-module-navigation,
+  .cds--btn {
+    display: none !important;
+  }
+  
+  .snt-section {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+  
+  .markdown-content {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  .snt-sources {
+    break-before: page;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .snt-theme-card,
+  .snt-section {
+    border: 2px solid var(--cds-border-strong);
+  }
+  
+  .cds--btn {
+    border: 2px solid currentColor;
+  }
+}
+
+// Reduced motion - Enhanced for new design system
+@media (prefers-reduced-motion: reduce) {
+  .snt-animate-fade-in,
+  .snt-animate-slide-up,
+  .snt-animate-scale-in {
+    animation: none !important;
+  }
+  
+  .snt-card:hover,
+  .snt-card-interactive:hover,
+  .snt-btn-primary:hover,
+  .snt-btn-secondary:hover {
+    transform: none !important;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Enhanced mobile responsive styles for new design system
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  .snt-container {
+    padding: var(--snt-space-md) !important;
+  }
+}
+
+// Wide layout enhancements
+@media (min-width: #{$breakpoint-lg}) {
+  .snt-container {
+    max-width: 1600px !important;
+    padding: 0 var(--snt-space-xl) !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  .snt-container {
+    max-width: 1800px !important;
+    padding: 0 var(--snt-space-2xl) !important;
+  }
+  
+  .snt-section {
+    padding: var(--snt-space-2xl) 0 !important;
+  }
+  
+  .snt-section-sm {
+    padding: var(--snt-space-lg) 0 !important;
+  }
+  
+  .snt-card {
+    padding: var(--snt-space-lg) !important;
+    margin-bottom: var(--snt-space-lg) !important;
+  }
+  
+  .snt-gradient-hero {
+    padding: var(--snt-space-2xl) 0 !important;
+    margin-bottom: var(--snt-space-2xl) !important;
+    border-radius: var(--snt-radius-lg) !important;
+  }
+  
+  .snt-btn-primary,
+  .snt-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: var(--snt-space-lg) var(--snt-space-xl) !important;
+    min-height: 44px;
+  }
+  
+  // Touch-friendly targets
+  .snt-card-interactive {
+    min-height: 44px;
+  }
+}

@@ -1,87 +1,177 @@
-# Welcome to React Router!
+# SNT - Sciences Numériques et Technologie
 
-A modern, production-ready template for building full-stack React applications using React Router.
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W61I0YBJ)
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Cours interactif de Sciences Numériques et Technologie pour la classe de seconde du système éducatif français.
 
-## Features
+## 📚 Présentation
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+La SNT (Sciences Numériques et Technologie) est une matière obligatoire du tronc commun en seconde générale et technologique, avec un volume horaire de 1h30 par semaine. Ce cours interactif couvre les 7 thèmes officiels du programme ainsi qu'un module bonus sur l'Intelligence Artificielle.
 
-## Getting Started
+### 🎯 Objectifs pédagogiques
+
+- Comprendre les enjeux du numérique dans la société actuelle
+- Développer l'esprit critique face aux technologies numériques
+- Acquérir une culture générale scientifique et technologique
+- Découvrir les métiers du numérique
+
+### 📖 Les 7 thèmes au programme + 1 bonus
+
+1. **Internet** - Histoire, fonctionnement, protocoles
+2. **Le Web** - Pages web, langages HTML/CSS, moteurs de recherche
+3. **Les réseaux sociaux** - Fonctionnement, algorithmes, impact sociétal
+4. **Les données structurées** - Bases de données, formats de données
+5. **Localisation, cartographie et mobilité** - GPS, cartes numériques
+6. **Informatique embarquée et objets connectés** - IoT, capteurs
+7. **La photographie numérique** - Capteurs, compression, retouche
+8. **Intelligence Artificielle** *(bonus)* - Machine learning, réseaux de neurones, enjeux éthiques
+
+## 🚀 Technologies utilisées
+
+- **Framework** : React Router (nouvelle version de Remix)
+- **Build tool** : Vite
+- **Design System** : Carbon Design System d'IBM
+- **Styling** : SCSS + Carbon Styles
+- **TypeScript** : Support complet
+- **Images** : Unsplash API pour les visuels
+- **Responsive** : Design adaptatif pour tous les écrans
+
+## 🛠️ Installation et développement
+
+### Prérequis
+
+- Node.js 18+ 
+- npm ou yarn
 
 ### Installation
 
-Install the dependencies:
-
 ```bash
+# Cloner le dépôt
+git clone [url-du-repo]
+cd cours-snt-interactif
+
+# Installer les dépendances
 npm install
 ```
 
-### Development
-
-Start the development server with HMR:
+### Développement
 
 ```bash
+# Lancer le serveur de développement
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+L'application sera disponible sur `http://localhost:5173`.
 
-## Building for Production
-
-Create a production build:
+### Build de production
 
 ```bash
+# Créer le build de production
 npm run build
 ```
 
-## Deployment
+## 🌐 Déploiement sur GitHub Pages
 
-### Docker Deployment
+Ce projet est configuré pour être déployé sur GitHub Pages.
 
-To build and run using Docker:
+### Configuration automatique
+
+1. Pousser le code sur GitHub
+2. Activer GitHub Pages dans les paramètres du dépôt
+3. Sélectionner "GitHub Actions" comme source
+4. Le déploiement se fera automatiquement à chaque push sur main
+
+### Configuration manuelle
 
 ```bash
-docker build -t my-app .
+# Build pour GitHub Pages
+npm run build
 
-# Run the container
-docker run -p 3000:3000 my-app
+# Déployer (si gh-pages est installé)
+npm run deploy
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+## 📱 Fonctionnalités
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+### ✅ Implémentées
 
-### DIY Deployment
+- ✅ Page d'accueil avec présentation des 8 thèmes
+- ✅ Navigation responsive avec Carbon Design System
+- ✅ 8 modules complets avec quiz interactifs
+- ✅ Simulateurs interactifs (réseau, base de données, embarqué...)
+- ✅ Playground Python (Pyodide)
+- ✅ Système de flashcards avec répétition espacée
+- ✅ Système de gamification (points, badges, niveaux)
+- ✅ Mode sombre / clair
+- ✅ Export PDF des cours
+- ✅ Architecture modulaire et extensible
+- ✅ Système de progression par sections
+- ✅ Sources et références citées
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## 🎨 Design et UX
 
-Make sure to deploy the output of `npm run build`
+- **Design System** : Carbon Design System pour une interface professionnelle
+- **Responsive** : Adaptatif mobile, tablette, desktop
+- **Accessibilité** : Respect des standards WCAG
+- **Performance** : Optimisé pour le web
+- **Thème** : Mode clair optimisé pour l'apprentissage
+
+## 🧑‍💻 Architecture technique
+
+### Structure du projet
 
 ```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
+app/
+├── components/          # Composants réutilisables
+│   ├── Layout.tsx      # Layout principal avec navigation
+│   ├── HomePage.tsx    # Page d'accueil
+│   └── ModulePage.tsx  # Template pour les modules
+├── routes/             # Routes de l'application
+│   ├── home.tsx       # Route racine
+│   └── themes/        # Routes des thèmes
+├── styles/            # Styles SCSS
+├── types/             # Types TypeScript
+├── utils/             # Utilitaires et données
+└── root.tsx          # Configuration racine
 ```
 
-## Styling
+### Principes de développement respectés
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+- **KISS** : Simplicité avant tout
+- **DRY** : Éviter la duplication de code
+- **YAGNI** : Développer seulement ce qui est nécessaire
+- **SOLID** : Principes de programmation orientée objet
+- **Clean Code** : Code lisible et maintenable
+- **Modularité** : Composants découplés et réutilisables
+
+## 📖 Sources et références
+
+- Programme officiel SNT - Ministère de l'Éducation Nationale
+- Carbon Design System - IBM
+- React Router - Documentation officielle
+- Unsplash - Photos libres de droits
+- Diverses sources académiques citées dans chaque module
+
+## 🤝 Contribution
+
+Les contributions sont les bienvenues ! Pour contribuer :
+
+1. Fork le projet
+2. Créer une branche pour votre fonctionnalité
+3. Commiter vos changements
+4. Pousser vers la branche
+5. Ouvrir une Pull Request
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+
+## 💝 Support
+
+Si ce projet vous aide, vous pouvez me soutenir :
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W61I0YBJ)
 
 ---
 
-Built with ❤️ using React Router.
+**Développé avec ❤️ pour l'éducation française**

@@ -1,0 +1,162 @@
+// Variables de thème pour SNT
+:root {
+  // Couleurs principales SNT
+  --snt-primary: #0f62fe;
+  --snt-secondary: #24a148;
+  --snt-accent: #8a3ffc;
+  --snt-warning: #ff832b;
+  --snt-error: #fa4d56;
+  --snt-success: #24a148;
+  --snt-info: #0043ce;
+  
+  // Variables thème clair
+  --snt-bg-primary: #ffffff;
+  --snt-bg-secondary: #f4f4f4;
+  --snt-bg-tertiary: #e0e0e0;
+  --snt-text-primary: #161616;
+  --snt-text-secondary: #525252;
+  --snt-text-tertiary: #8d8d8d;
+  --snt-border: #e0e0e0;
+  --snt-shadow: rgba(0, 0, 0, 0.1);
+  
+  // Transitions
+  --snt-transition: all 0.2s ease;
+  --snt-transition-slow: all 0.3s ease;
+}
+
+// Thème sombre
+[data-snt-theme="dark"] {
+  --snt-bg-primary: #161616;
+  --snt-bg-secondary: #262626;
+  --snt-bg-tertiary: #393939;
+  --snt-text-primary: #f4f4f4;
+  --snt-text-secondary: #c6c6c6;
+  --snt-text-tertiary: #8d8d8d;
+  --snt-border: #393939;
+  --snt-shadow: rgba(0, 0, 0, 0.3);
+}
+
+// Layout global
+.snt-global-content {
+  min-height: calc(100vh - 48px);
+  background-color: var(--snt-bg-primary);
+  color: var(--snt-text-primary);
+  transition: var(--snt-transition);
+}
+
+// Classes utilitaires pour les thèmes
+.snt-bg-primary { background-color: var(--snt-bg-primary); }
+.snt-bg-secondary { background-color: var(--snt-bg-secondary); }
+.snt-bg-tertiary { background-color: var(--snt-bg-tertiary); }
+
+.snt-text-primary { color: var(--snt-text-primary); }
+.snt-text-secondary { color: var(--snt-text-secondary); }
+.snt-text-tertiary { color: var(--snt-text-tertiary); }
+
+.snt-border { border-color: var(--snt-border); }
+
+// Composants personnalisés avec thème
+.snt-card {
+  background-color: var(--snt-bg-secondary);
+  border: 1px solid var(--snt-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px var(--snt-shadow);
+  transition: var(--snt-transition);
+  
+  &:hover {
+    box-shadow: 0 4px 8px var(--snt-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+.snt-section-divider {
+  height: 1px;
+  background-color: var(--snt-border);
+  margin: 2rem 0;
+}
+
+// Hero section avec support thème
+.snt-hero {
+  background: linear-gradient(135deg, var(--snt-primary) 0%, var(--snt-accent) 100%);
+  color: white;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.1) 100%);
+    pointer-events: none;
+  }
+}
+
+// Animations pour les transitions de thème
+@keyframes theme-transition {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+* {
+  transition: background-color 0.2s ease, 
+              color 0.2s ease, 
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+// Personnalisation des composants Carbon pour les thèmes
+[data-snt-theme="dark"] {
+  .snt-theme-card {
+    background-color: var(--snt-bg-secondary);
+    border: 1px solid var(--snt-border);
+    
+    &:hover {
+      background-color: var(--snt-bg-tertiary);
+    }
+  }
+  
+  .markdown-content {
+    pre {
+      background-color: var(--snt-bg-tertiary) !important;
+      color: var(--snt-text-primary);
+    }
+    
+    code {
+      background-color: var(--snt-bg-tertiary) !important;
+      color: var(--snt-text-primary);
+    }
+    
+    blockquote {
+      background-color: rgba(36, 161, 72, 0.1) !important;
+      border-left-color: var(--snt-secondary);
+      color: var(--snt-text-primary);
+    }
+  }
+}
+
+// Mode sombre pour les thèmes de cours
+[data-snt-theme="dark"] .snt-interactive {
+  background-color: rgba(36, 161, 72, 0.15);
+  border-left-color: var(--snt-secondary);
+}
+
+[data-snt-theme="dark"] .snt-quiz {
+  background-color: rgba(138, 63, 252, 0.15);
+  border-color: rgba(138, 63, 252, 0.3);
+}
+
+// Responsive design pour le layout global
+@media (max-width: 1055px) {
+  .snt-global-content {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 1056px) {
+  .snt-global-content {
+    padding: 2rem;
+  }
+}
